@@ -103,14 +103,20 @@ from the namespace:
    }
    ```
 
-3. Build your module table and finalize with `register`, which returns the
-   module and wires up test discovery:
+3. Build your module table, expose the version record on it, and finalize with
+   `register`, which returns the module and wires up test discovery:
 
    ```moon
    mymod = {}
    -- ... define functions ...
+   mymod.version = depRec   -- lets dependents version-check this module
    return depRec\register mymod
    ```
+
+   The `mymod.version = depRec` line is required: DependencyControl reads the
+   record from the module table's `version` field when another package declares
+   a minimum version for this module. Without it, dependents fail with
+   "Module '<namespace>' is missing a version record".
 
 4. Add the package entry under `modules` in `DependencyControl.json`.
 

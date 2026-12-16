@@ -27,4 +27,9 @@ util.stripOverrides = (str) ->
   stripped = str\gsub "{\\[^}]*}", ""
   stripped
 
+-- Expose the version record on the module table so dependents that declare a
+-- version floor for this module can check it; without it DependencyControl
+-- reports the module as "missing a version record".
+util.version = depRec
+
 return depRec\register util

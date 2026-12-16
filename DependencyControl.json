@@ -76,12 +76,12 @@
             {
               "name": ".moon",
               "url": "@{fileBaseUrl}",
-              "sha1": "03A25ED40D81E28536295A7CA5E2820FB4508513"
+              "sha1": "98C515BCE3CD1FB8492012C6B8292B027F81103F"
             },
             {
               "name": ".moon",
               "url": "@{fileBaseUrl}",
-              "sha1": "8041EDB9C0B239A66CD3F3053BBE92849B9729E2",
+              "sha1": "A820DA72BEC384E10764400443CF9E2FA8BBC814",
               "type": "test"
             }
           ]

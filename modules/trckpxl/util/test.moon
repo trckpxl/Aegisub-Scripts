@@ -52,4 +52,18 @@ return UnitTestSuite "trckpxl.util", (util) ->
       _order: {"removesOverrideBlock", "removesMultipleBlocks", "plainTextUntouched",
         "keepsBracesWithoutBackslash"}
     }
+
+    Version: {
+      _description: "The module exposes its DependencyControl record for version checks."
+
+      exposesRecord: (ut) ->
+        ut\assertNotNil util.version
+        ut\assertEquals util.version.moduleName, "trckpxl.util"
+
+      supportsVersionChecks: (ut) ->
+        ut\assertFunction util.version.checkVersion
+        ut\assertTrue util.version\checkVersion "1.0.0"
+
+      _order: {"exposesRecord", "supportsVersionChecks"}
+    }
   }
