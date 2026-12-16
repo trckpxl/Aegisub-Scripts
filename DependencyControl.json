@@ -90,6 +90,37 @@
       "changelog": {
         "1.0.0": ["Initial release: trim and stripOverrides string helpers."]
       }
+    },
+    "trckpxl.tags": {
+      "name": "Tags",
+      "description": "Add, remove and toggle ASS override tags inside override blocks.",
+      "author": "trckpxl",
+      "url": "@{baseUrl}#@{namespace}",
+      "channels": {
+        "main": {
+          "version": "1.0.0",
+          "released": "2026-12-16",
+          "default": true,
+          "files": [
+            {
+              "name": ".moon",
+              "url": "@{fileBaseUrl}",
+              "sha1": "C04C4AD2F1E7AFE059F6C006FE612BCAC16FF065"
+            },
+            {
+              "name": ".moon",
+              "url": "@{fileBaseUrl}",
+              "sha1": "AC05CD0B62EAE23DE8297D797B24C487D28DBFFD",
+              "type": "test"
+            }
+          ]
+        }
+      },
+      "changelog": {
+        "1.0.0": [
+          "Initial release: add, remove, toggle and inspect ASS override tags."
+        ]
+      }
     }
   }
 }
