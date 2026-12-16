@@ -59,6 +59,43 @@
           "Initial release: example macro that trims spaces from selected dialogue lines."
         ]
       }
+    },
+    "trckpxl.TagTool": {
+      "name": "TagTool",
+      "description": "Add, remove and toggle ASS override tags on selected dialogue lines.",
+      "author": "trckpxl",
+      "url": "@{baseUrl}#@{namespace}",
+      "channels": {
+        "main": {
+          "version": "1.0.0",
+          "released": "2026-12-16",
+          "default": true,
+          "files": [
+            {
+              "name": ".lua",
+              "url": "@{fileBaseUrl}",
+              "sha1": "4DC87C493620A3B07F23BFE8B61B42694347D4C8"
+            },
+            {
+              "name": ".moon",
+              "url": "@{fileBaseUrl}",
+              "sha1": "B0E9717769CC52872156F4FC5C6A724E29A5CD84",
+              "type": "test"
+            }
+          ],
+          "requiredModules": [
+            {
+              "moduleName": "trckpxl.tags",
+              "version": "1.0.0"
+            }
+          ]
+        }
+      },
+      "changelog": {
+        "1.0.0": [
+          "Initial release: configurable add/remove/toggle tag actions with per-action macros for hotkeys, a Configure actions dialog and an ad-hoc Apply tag dialog."
+        ]
+      }
     }
   },
   "modules": {

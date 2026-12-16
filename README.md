@@ -21,7 +21,9 @@ installed.
 | Package | Type | Namespace | Description |
 | ------- | ---- | --------- | ----------- |
 | Example | Macro | `trckpxl.Example` | Trims spaces from selected dialogue lines. |
+| TagTool | Macro | `trckpxl.TagTool` | Adds, removes and toggles ASS override tags, with one macro per action for hotkeys. |
 | Util | Module | `trckpxl.util` | Small string helpers shared by this repo's scripts. |
+| Tags | Module | `trckpxl.tags` | ASS override tag helpers used by TagTool. |
 
 ## Install
 
@@ -32,8 +34,12 @@ then paste:
 https://raw.githubusercontent.com/trckpxl/Aegisub-Scripts/main/DependencyControl.json
 ```
 
-Install **Example** and its dependency **Util** is pulled in automatically.
-Full instructions: [Getting started](https://trckpxl.github.io/Aegisub-Scripts/getting-started/).
+Install **Example** or **TagTool** from the DependencyControl feed; their
+dependencies (**Util** or **Tags**) are pulled in automatically. TagTool
+registers one macro per configured action so each can get its own hotkey — see
+the [Tag Tool guide](https://trckpxl.github.io/Aegisub-Scripts/tag-tool/).
+Full installation instructions:
+[Getting started](https://trckpxl.github.io/Aegisub-Scripts/getting-started/).
 
 ## Repository layout
 
@@ -42,9 +48,13 @@ DependencyControl.json   # the updater feed (format 0.4.0), kept in sync by CI
 macros/                  # automation scripts (flat, namespace-prefixed names)
   trckpxl.Example.lua
   trckpxl.Example/test.moon   # its DepUnit suite
+  trckpxl.TagTool.lua
+  trckpxl.TagTool/test.moon   # its DepUnit suite
 modules/                 # modules (nested: namespace dots become directories)
   trckpxl/util.moon
   trckpxl/util/test.moon      # its DepUnit suite
+  trckpxl/tags.moon
+  trckpxl/tags/test.moon      # its DepUnit suite
 docs/                    # MkDocs documentation (deployed to GitHub Pages)
 .github/workflows/       # Update feed · Validate feed · Tests · Docs
 ```

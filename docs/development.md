@@ -1,8 +1,9 @@
 # Development
 
 This page describes the repository layout and how to add your own macros and
-modules. The existing packages — `macros/trckpxl.Example.lua` and
-`modules/trckpxl/util.moon` — are deliberately small and complete; read them
+modules. The existing packages — `macros/trckpxl.Example.lua`,
+`macros/trckpxl.TagTool.lua`, `modules/trckpxl/util.moon` and
+`modules/trckpxl/tags.moon` — are deliberately small and complete; read them
 alongside this guide.
 
 ## Repository layout
@@ -12,13 +13,19 @@ Aegisub-Scripts/
 ├── DependencyControl.json          # the updater feed (see The updater feed)
 ├── macros/
 │   ├── trckpxl.Example.lua         # an automation script (flat, namespace-prefixed name)
-│   └── trckpxl.Example/
-│       └── test.moon               # its DepUnit suite (nested, one folder per namespace)
+│   ├── trckpxl.Example/
+│   │   └── test.moon               # its DepUnit suite (nested, one folder per namespace)
+│   ├── trckpxl.TagTool.lua         # multi-action macro with per-action registration
+│   └── trckpxl.TagTool/
+│       └── test.moon
 ├── modules/
 │   └── trckpxl/
 │       ├── util.moon               # a module (dots in the namespace become directories)
-│       └── util/
-│           └── test.moon           # its DepUnit suite
+│       ├── util/
+│       │   └── test.moon           # its DepUnit suite
+│       ├── tags.moon
+│       └── tags/
+│           └── test.moon
 ├── docs/                           # this MkDocs documentation
 ├── mkdocs.yml
 └── .github/workflows/              # feed sync, validation, tests, docs deploy

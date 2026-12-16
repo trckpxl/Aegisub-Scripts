@@ -9,7 +9,9 @@ run them locally or from inside Aegisub.
 | Package type | Suite file | Require identifier (CLI) |
 | ------------ | ---------- | ------------------------ |
 | Macro `trckpxl.Example` | `macros/trckpxl.Example/test.moon` | `trckpxl.Example.test` |
+| Macro `trckpxl.TagTool` | `macros/trckpxl.TagTool/test.moon` | `trckpxl.TagTool.test` |
 | Module `trckpxl.util` | `modules/trckpxl/util/test.moon` | `trckpxl.util.test` |
+| Module `trckpxl.tags` | `modules/trckpxl/tags/test.moon` | `trckpxl.tags.test` |
 
 The feed's `localFileBasePaths` templates tell the `depctrl` CLI where each
 suite lives in this checkout, so `depctrl test` picks them up automatically.
@@ -89,7 +91,9 @@ Copy a suite to the DepUnit folder — the namespace's dots become directories:
 | Suite | Destination |
 | ----- | ----------- |
 | `macros/trckpxl.Example/test.moon` | `?user/automation/tests/DepUnit/macros/trckpxl/Example.moon` |
+| `macros/trckpxl.TagTool/test.moon` | `?user/automation/tests/DepUnit/macros/trckpxl/TagTool.moon` |
 | `modules/trckpxl/util/test.moon` | `?user/automation/tests/DepUnit/modules/trckpxl/util.moon` |
+| `modules/trckpxl/tags/test.moon` | `?user/automation/tests/DepUnit/modules/trckpxl/tags.moon` |
 
 Reload automation scripts; the suite registers itself under
 **Automation → DependencyControl → Run Tests**, with one entry per test class

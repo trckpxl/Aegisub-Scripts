@@ -28,6 +28,7 @@ theme:
 nav:
   - Home: index.md
   - Getting started: getting-started.md
+  - Tag Tool: tag-tool.md
   - Development: development.md
   - Testing: testing.md
   - Continuous integration: ci.md
