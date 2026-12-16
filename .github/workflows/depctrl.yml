@@ -1,0 +1,83 @@
+# Keeps DependencyControl.json in sync with the script sources on every push to
+# main: the depctrl CLI recalculates file hashes, reads versions back from the
+# sources, stamps release dates, validates the feed against its schema, and
+# commits any drift back to the branch.
+#
+# The CLI is fetched from the DependencyControl repository (latest release, with
+# a fallback to its main branch).
+
+name: Update feed
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "macros/**"
+      - "modules/**"
+      - "DependencyControl.json"
+      - ".github/workflows/depctrl.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: update-feed-${{ github.repository }}
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Check out the package repo
+        uses: actions/checkout@v6
+
+      - name: Resolve the DependencyControl CLI ref
+        id: cli-ref
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          ref="$(gh api repos/TypesettingTools/DependencyControl/releases/latest --jq .tag_name 2>/dev/null || true)"
+          if [ -z "$ref" ]; then
+            ref="main"
+            echo "::notice::Could not resolve the latest DependencyControl release; using main."
+          else
+            echo "Using DependencyControl release: $ref"
+          fi
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"
+
+      - name: Check out the DependencyControl CLI
+        uses: actions/checkout@v6
+        with:
+          repository: TypesettingTools/DependencyControl
+          ref: ${{ steps.cli-ref.outputs.ref }}
+          path: _depctrl
+
+      - uses: leafo/gh-actions-lua@v13
+        with:
+          luaVersion: "luajit-2.1"
+          # DepCtrl relies on Lua 5.2 features (table.unpack, __pairs/__len)
+          luaCompileFlags: "XCFLAGS=-DLUAJIT_ENABLE_LUA52COMPAT"
+
+      - uses: luarocks/gh-actions-luarocks@v7
+
+      - run: luarocks install moonscript
+      - run: luarocks install luafilesystem
+      - run: luarocks install argparse
+      - run: luarocks install lua-schema
+      - run: luarocks install lpeg
+
+      - name: Refresh the feed and commit any drift
+        run: |
+          set -euo pipefail
+          lua _depctrl/depctrl.lua update-feed --mark-released
+          if git diff --quiet -- DependencyControl.json; then
+            echo "Feed already in sync with source."
+            exit 0
+          fi
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add DependencyControl.json
+          git commit -m "ci(feed): refresh file hashes and versions [skip ci]"
+          git push

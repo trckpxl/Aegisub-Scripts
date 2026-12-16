@@ -1,0 +1,97 @@
+# Runs the repository's DepUnit test suites headlessly with the depctrl CLI on
+# every push and pull request, and publishes the results as CTRF reports.
+#
+# The suite files live next to the packages they test
+# (macros/<namespace>/test.moon, modules/<ns path>/test.moon); the feed's
+# localFileBasePaths templates let the CLI resolve them from this checkout.
+#
+# To test on more platforms, add them to the matrix and restore the Windows
+# MSVC LuaJIT build/zlib steps from DependencyControl's own test workflow
+# (https://github.com/TypesettingTools/DependencyControl/blob/main/.github/workflows/test.yml).
+
+name: Tests
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  statuses: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the package repo
+        uses: actions/checkout@v6
+
+      - name: Resolve the DependencyControl CLI ref
+        id: cli-ref
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          ref="$(gh api repos/TypesettingTools/DependencyControl/releases/latest --jq .tag_name 2>/dev/null || true)"
+          if [ -z "$ref" ]; then
+            ref="main"
+            echo "::notice::Could not resolve the latest DependencyControl release; using main."
+          else
+            echo "Using DependencyControl release: $ref"
+          fi
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"
+
+      - name: Check out the DependencyControl CLI
+        uses: actions/checkout@v6
+        with:
+          repository: TypesettingTools/DependencyControl
+          ref: ${{ steps.cli-ref.outputs.ref }}
+          path: _depctrl
+
+      - uses: leafo/gh-actions-lua@v13
+        with:
+          luaVersion: "luajit-2.1"
+          # DepCtrl relies on Lua 5.2 features (table.unpack, __pairs/__len)
+          luaCompileFlags: "XCFLAGS=-DLUAJIT_ENABLE_LUA52COMPAT"
+
+      - uses: luarocks/gh-actions-luarocks@v7
+
+      # moonscript loader
+      - run: luarocks install moonscript
+      # lfs (Aegisub provides an internal copy)
+      - run: luarocks install luafilesystem
+      # CLI argument parsing
+      - run: luarocks install argparse
+      # json schema validation (feed validation inside the CLI)
+      - run: luarocks install lua-schema
+      - run: luarocks install lpeg
+
+      - name: Run tests
+        timeout-minutes: 5
+        run: lua _depctrl/depctrl.lua test
+
+      - name: Publish status check
+        uses: ctrf-io/github-test-reporter@v1
+        if: ${{ !cancelled() }}
+        with:
+          report-path: ./ctrf/*.json
+          status-check: true
+          status-check-name: Test results
+          annotate: false
+          use-suite-name: true
+          summary-report: true
+          failed-report: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Upload CTRF reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: ctrf-report
+          path: ctrf/*.json

@@ -1,0 +1,97 @@
+{
+  "dependencyControlFeedFormatVersion": "0.4.0",
+  "name": "trckpxl's Aegisub Scripts",
+  "description": "Aegisub automation scripts and modules by trckpxl.",
+  "maintainer": "trckpxl",
+  "baseUrl": "https://github.com/trckpxl/Aegisub-Scripts",
+  "url": "@{baseUrl}",
+  "fileBaseUrl": "https://raw.githubusercontent.com/trckpxl/Aegisub-Scripts/main/",
+  "fileBaseUrls": {
+    "script": "@{fileBaseUrl}@{scriptTypeSection}/@{namespacePath}@{fileName}",
+    "test": "@{fileBaseUrl}@{scriptTypeSection}/@{namespacePath}/test@{fileName}"
+  },
+  "localFileBasePaths": {
+    "script": "@{localFileBasePath}@{scriptTypeSection}/@{namespacePath}@{fileName}",
+    "test": "@{localFileBasePath}@{scriptTypeSection}/@{namespacePath}/test@{fileName}"
+  },
+  "macros": {
+    "fileBaseUrls": {
+      "script": "@{fileBaseUrl}@{scriptTypeSection}/@{namespace}@{fileName}",
+      "test": "@{fileBaseUrl}@{scriptTypeSection}/@{namespace}/test@{fileName}"
+    },
+    "localFileBasePaths": {
+      "script": "@{localFileBasePath}@{scriptTypeSection}/@{namespace}@{fileName}",
+      "test": "@{localFileBasePath}@{scriptTypeSection}/@{namespace}/test@{fileName}"
+    },
+    "trckpxl.Example": {
+      "name": "Example",
+      "description": "Trim spaces from selected dialogue lines.",
+      "author": "trckpxl",
+      "url": "@{baseUrl}#@{namespace}",
+      "channels": {
+        "main": {
+          "version": "1.0.0",
+          "released": "2026-12-16",
+          "default": true,
+          "files": [
+            {
+              "name": ".lua",
+              "url": "@{fileBaseUrl}",
+              "sha1": "11F78EB0DDFF5E50D65B48357E82F2E2DB3E8DBD"
+            },
+            {
+              "name": ".moon",
+              "url": "@{fileBaseUrl}",
+              "sha1": "8987BF7B48B4C59B06E9F8C4B31BFF996F00ABA3",
+              "type": "test"
+            }
+          ],
+          "requiredModules": [
+            {
+              "moduleName": "trckpxl.util",
+              "version": "1.0.0"
+            }
+          ]
+        }
+      },
+      "changelog": {
+        "1.0.0": [
+          "Initial release: example macro that trims spaces from selected dialogue lines."
+        ]
+      }
+    }
+  },
+  "modules": {
+    "trckpxl.util": {
+      "name": "Util",
+      "description": "Small string helpers shared by trckpxl's automation scripts.",
+      "author": "trckpxl",
+      "url": "@{baseUrl}#@{namespace}",
+      "channels": {
+        "main": {
+          "version": "1.0.0",
+          "released": "2026-12-16",
+          "default": true,
+          "files": [
+            {
+              "name": ".moon",
+              "url": "@{fileBaseUrl}",
+              "sha1": "03A25ED40D81E28536295A7CA5E2820FB4508513"
+            },
+            {
+              "name": ".moon",
+              "url": "@{fileBaseUrl}",
+              "sha1": "8041EDB9C0B239A66CD3F3053BBE92849B9729E2",
+              "type": "test"
+            }
+          ]
+        }
+      },
+      "changelog": {
+        "1.0.0": [
+          "Initial release: trim and stripOverrides string helpers."
+        ]
+      }
+    }
+  }
+}

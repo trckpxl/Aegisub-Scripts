@@ -1,0 +1,18 @@
+# DependencyControl CLI working copy, checked out by CI workflows
+_depctrl/
+
+# CTRF test reports written by `depctrl test`
+ctrf/
+
+# MkDocs build output
+site/
+
+# Python bytecode (docs tooling)
+__pycache__/
+*.pyc
+
+# Editors and OS noise
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

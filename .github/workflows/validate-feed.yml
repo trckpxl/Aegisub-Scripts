@@ -1,0 +1,32 @@
+# Validates DependencyControl.json against the official DependencyControl feed
+# schema, so a malformed feed is caught before it reaches any user's Aegisub.
+
+name: Validate feed
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "DependencyControl.json"
+      - ".github/workflows/validate-feed.yml"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "DependencyControl.json"
+      - ".github/workflows/validate-feed.yml"
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Validate DependencyControl.json against the feed schema
+        run: >
+          pipx run --spec check-jsonschema==0.40.0 check-jsonschema
+          --verbose
+          --schemafile https://raw.githubusercontent.com/TypesettingTools/DependencyControl/main/schemas/feed/v0.4.0.json
+          DependencyControl.json

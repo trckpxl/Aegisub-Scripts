@@ -1,0 +1,40 @@
+site_name: trckpxl's Aegisub Scripts
+site_description: Aegisub automation scripts and modules by trckpxl, managed with DependencyControl.
+site_url: https://trckpxl.github.io/Aegisub-Scripts/
+repo_url: https://github.com/trckpxl/Aegisub-Scripts
+repo_name: trckpxl/Aegisub-Scripts
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - search.highlight
+    - content.code.copy
+  palette:
+    - scheme: default
+      primary: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      primary: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+
+nav:
+  - Home: index.md
+  - Getting started: getting-started.md
+  - Development: development.md
+  - Testing: testing.md
+  - Continuous integration: ci.md
+  - The updater feed: feed.md
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.highlight
+  - pymdownx.superfences
