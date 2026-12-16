@@ -2,7 +2,6 @@
   "dependencyControlFeedFormatVersion": "0.4.0",
   "name": "trckpxl's Aegisub Scripts",
   "description": "Aegisub automation scripts and modules by trckpxl.",
-  "maintainer": "trckpxl",
   "baseUrl": "https://github.com/trckpxl/Aegisub-Scripts",
   "url": "@{baseUrl}",
   "fileBaseUrl": "https://raw.githubusercontent.com/trckpxl/Aegisub-Scripts/main/",
@@ -14,6 +13,7 @@
     "script": "@{localFileBasePath}@{scriptTypeSection}/@{namespacePath}@{fileName}",
     "test": "@{localFileBasePath}@{scriptTypeSection}/@{namespacePath}/test@{fileName}"
   },
+  "maintainer": "trckpxl",
   "macros": {
     "fileBaseUrls": {
       "script": "@{fileBaseUrl}@{scriptTypeSection}/@{namespace}@{fileName}",
@@ -48,8 +48,7 @@
           ],
           "requiredModules": [
             {
-              "moduleName": "trckpxl.util",
-              "version": "1.0.0"
+              "moduleName": "trckpxl.util"
             }
           ]
         }
@@ -88,9 +87,7 @@
         }
       },
       "changelog": {
-        "1.0.0": [
-          "Initial release: trim and stripOverrides string helpers."
-        ]
+        "1.0.0": ["Initial release: trim and stripOverrides string helpers."]
       }
     }
   }
