@@ -45,12 +45,6 @@
               "sha1": "8987BF7B48B4C59B06E9F8C4B31BFF996F00ABA3",
               "type": "test"
             }
-          ],
-          "requiredModules": [
-            {
-              "moduleName": "trckpxl.util",
-              "version": "1.0.0"
-            }
           ]
         }
       },
