@@ -55,10 +55,18 @@ from the namespace:
    ```lua
    depRec = DependencyControl({
        feed = "https://raw.githubusercontent.com/trckpxl/Aegisub-Scripts/main/DependencyControl.json",
-       { "trckpxl.util", version = "1.0.0" },   -- { namespace, minimum version }
+       {
+           -- one table per dependency: { namespace, version = minimum version }
+           { "trckpxl.util", version = "1.0.0" },
+       },
    })
    util = depRec:requireModules()
    ```
+
+   The dependencies are passed as a single positional argument holding an
+   array of specs — one inner table per dependency. Passing a bare spec (no
+   outer array) makes DependencyControl treat the spec's fields as separate
+   dependency entries, so the module silently loses its version floor.
 
 4. Register your macros through DependencyControl (this hooks update checks and
    exposes them to the test suite):

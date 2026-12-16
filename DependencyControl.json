@@ -37,13 +37,19 @@
             {
               "name": ".lua",
               "url": "@{fileBaseUrl}",
-              "sha1": "BEC2F0DBF05461DD34B32BD8ECEFD86DAE829CC0"
+              "sha1": "2D568A31F361CC4B81AEC4558DF3442ED5303B1D"
             },
             {
               "name": ".moon",
               "url": "@{fileBaseUrl}",
               "sha1": "8987BF7B48B4C59B06E9F8C4B31BFF996F00ABA3",
               "type": "test"
+            }
+          ],
+          "requiredModules": [
+            {
+              "moduleName": "trckpxl.util",
+              "version": "1.0.0"
             }
           ]
         }

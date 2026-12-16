@@ -17,7 +17,9 @@ local util
 if haveDepCtrl then
 	depRec = DependencyControl({
 		feed = "https://raw.githubusercontent.com/trckpxl/Aegisub-Scripts/main/DependencyControl.json",
-		{ moduleName = "trckpxl.util", version = "1.0.0" },
+		{
+			{ "trckpxl.util", version = "1.0.0" },
+		},
 	})
 	util = depRec:requireModules()
 else
