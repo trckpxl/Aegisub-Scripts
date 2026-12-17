@@ -68,18 +68,18 @@
       "channels": {
         "main": {
           "version": "1.1.0",
-          "released": "2026-12-16",
+          "released": "2026-12-17",
           "default": true,
           "files": [
             {
               "name": ".lua",
               "url": "@{fileBaseUrl}",
-              "sha1": "4DC87C493620A3B07F23BFE8B61B42694347D4C8"
+              "sha1": "FB1602DA1B05CDD3A33840F90F260D73927D9E23"
             },
             {
               "name": ".moon",
               "url": "@{fileBaseUrl}",
-              "sha1": "B0E9717769CC52872156F4FC5C6A724E29A5CD84",
+              "sha1": "5672B3F521C2C2062FC6B47AC5BC48BCC591253C",
               "type": "test"
             }
           ],
@@ -92,16 +92,50 @@
         }
       },
       "changelog": {
-        "1.1.0": [
-          "Add the Remove all tags and Remove comments wildcard actions, enabled in the default configuration."
-        ],
         "1.0.0": [
           "Initial release: configurable add/remove/toggle tag actions with per-action macros for hotkeys, a Configure actions dialog and an ad-hoc Apply tag dialog."
+        ],
+        "1.1.0": [
+          "Add the Remove all tags and Remove comments wildcard actions, enabled in the default configuration."
         ]
       }
     }
   },
   "modules": {
+    "trckpxl.tags": {
+      "name": "Tags",
+      "description": "Add, remove and toggle ASS override tags inside override blocks.",
+      "author": "trckpxl",
+      "url": "@{baseUrl}#@{namespace}",
+      "channels": {
+        "main": {
+          "version": "1.1.0",
+          "released": "2026-12-17",
+          "default": true,
+          "files": [
+            {
+              "name": ".moon",
+              "url": "@{fileBaseUrl}",
+              "sha1": "A90D8E0D90A542CCAC0CE41830A1027894F8DB12"
+            },
+            {
+              "name": ".moon",
+              "url": "@{fileBaseUrl}",
+              "sha1": "946321430DB6805319DB099BD4C9A2030A845547",
+              "type": "test"
+            }
+          ]
+        }
+      },
+      "changelog": {
+        "1.0.0": [
+          "Initial release: add, remove, toggle and inspect ASS override tags."
+        ],
+        "1.1.0": [
+          "Add the * wildcard to remove all override tags and the # wildcard to remove all comment blocks in remove mode."
+        ]
+      }
+    },
     "trckpxl.util": {
       "name": "Util",
       "description": "Small string helpers shared by trckpxl's automation scripts.",
@@ -129,40 +163,6 @@
       },
       "changelog": {
         "1.0.0": ["Initial release: trim and stripOverrides string helpers."]
-      }
-    },
-    "trckpxl.tags": {
-      "name": "Tags",
-      "description": "Add, remove and toggle ASS override tags inside override blocks.",
-      "author": "trckpxl",
-      "url": "@{baseUrl}#@{namespace}",
-      "channels": {
-        "main": {
-          "version": "1.1.0",
-          "released": "2026-12-16",
-          "default": true,
-          "files": [
-            {
-              "name": ".moon",
-              "url": "@{fileBaseUrl}",
-              "sha1": "C04C4AD2F1E7AFE059F6C006FE612BCAC16FF065"
-            },
-            {
-              "name": ".moon",
-              "url": "@{fileBaseUrl}",
-              "sha1": "AC05CD0B62EAE23DE8297D797B24C487D28DBFFD",
-              "type": "test"
-            }
-          ]
-        }
-      },
-      "changelog": {
-        "1.1.0": [
-          "Add the * wildcard to remove all override tags and the # wildcard to remove all comment blocks in remove mode."
-        ],
-        "1.0.0": [
-          "Initial release: add, remove, toggle and inspect ASS override tags."
-        ]
       }
     }
   }
