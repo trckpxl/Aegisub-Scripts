@@ -28,7 +28,8 @@ for TagTool) into `?user/automation/include` in the same pass.
 
 After installation, Example appears under **Automation → Example → Trim Spaces**,
 and TagTool appears under **Automation → TagTool** with the default actions
-**Add italics**, **Remove \an7** and **Toggle italics**. Each TagTool action is
+**Add italics**, **Remove \an7**, **Toggle italics**, **Remove all tags** and
+**Remove comments**. Each TagTool action is
 its own macro, so each can be bound to a separate hotkey; see the
 [Tag Tool guide](tag-tool.md) for the configuration file, hotkey command names
 and the Configure actions / Apply tag dialogs.

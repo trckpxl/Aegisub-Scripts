@@ -27,6 +27,8 @@ return UnitTestSuite "trckpxl.TagTool", (macros, dependencies, internal) ->
           "TagTool/Add italics"
           "TagTool/Remove \\an7"
           "TagTool/Toggle italics"
+          "TagTool/Remove all tags"
+          "TagTool/Remove comments"
         }
         for name in *names
           ut\assertNotNil macros[name]
@@ -95,6 +97,28 @@ return UnitTestSuite "trckpxl.TagTool", (macros, dependencies, internal) ->
         ut\assertEquals lines[1].text, "{\\i1}hello"
         ut\assertEquals lines[2].text, "bye"
 
+      removeAllTagsKeepsComments: (ut) ->
+        lines = {
+          {class: "dialogue", text: "{\\i1\\b1}hello{note}"}
+          {class: "dialogue", text: "{}plain"}
+          {class: "comment", text: "{\\i1}note"}
+        }
+        macros["TagTool/Remove all tags"].process makeSubs(lines), {1, 2, 3}
+        ut\assertEquals lines[1].text, "hello{note}"
+        ut\assertEquals lines[2].text, "{}plain"
+        ut\assertEquals lines[3].text, "{\\i1}note"
+
+      removeCommentsKeepsTags: (ut) ->
+        lines = {
+          {class: "dialogue", text: "{\\i1}hello{note}"}
+          {class: "dialogue", text: "{}plain"}
+          {class: "comment", text: "{\\i1}note"}
+        }
+        macros["TagTool/Remove comments"].process makeSubs(lines), {1, 2, 3}
+        ut\assertEquals lines[1].text, "{\\i1}hello"
+        ut\assertEquals lines[2].text, "plain"
+        ut\assertEquals lines[3].text, "{\\i1}note"
+
       onlyProcessesSelected: (ut) ->
         lines = {
           {class: "dialogue", text: "first"}
@@ -115,7 +139,8 @@ return UnitTestSuite "trckpxl.TagTool", (macros, dependencies, internal) ->
 
       _order: {"addItalics", "addItalicsDoesNotDuplicate",
         "removeAn7LeavesOtherTagsAndValues", "removeAn7DropsEmptiedBlock",
-        "toggleItalics", "onlyProcessesSelected", "returnsSelection"}
+        "toggleItalics", "removeAllTagsKeepsComments", "removeCommentsKeepsTags",
+        "onlyProcessesSelected", "returnsSelection"}
     }
 
     ApplyOptions: {
@@ -156,6 +181,21 @@ return UnitTestSuite "trckpxl.TagTool", (macros, dependencies, internal) ->
         internal.applyTag makeSubs(lines), {1}, "add", "{\\i1}", false, true
         ut\assertEquals lines[1].text, "{\\i1}hello"
 
+      removeAllTagsWildcard: (ut) ->
+        lines = {{class: "dialogue", text: "{\\i1\\b1}hello{note}"}}
+        internal.applyTag makeSubs(lines), {1}, "remove", "*", false, true
+        ut\assertEquals lines[1].text, "hello{note}"
+
+      removeCommentsWildcard: (ut) ->
+        lines = {{class: "dialogue", text: "{\\i1}hello{note}"}}
+        internal.applyTag makeSubs(lines), {1}, "remove", "#", false, true
+        ut\assertEquals lines[1].text, "{\\i1}hello"
+
+      removeAllTagsWildcardIgnoresMatchNameOnly: (ut) ->
+        lines = {{class: "dialogue", text: "{\\i1}hello"}}
+        internal.applyTag makeSubs(lines), {1}, "remove", "*", true, true
+        ut\assertEquals lines[1].text, "hello"
+
       skipsCommentsAndUnselected: (ut) ->
         lines = {
           {class: "dialogue", text: "one"}
@@ -172,7 +212,9 @@ return UnitTestSuite "trckpxl.TagTool", (macros, dependencies, internal) ->
         "removeMatchNameOnlyHandlesParenArgs",
         "toggleMatchNameOnlyRemovesFamilyWhenPresent",
         "toggleMatchNameOnlyAddsWhenAbsent", "addWithReplaceSameNameOffAppends",
-        "addWithReplaceSameNameOnReplaces", "skipsCommentsAndUnselected"}
+        "addWithReplaceSameNameOnReplaces", "removeAllTagsWildcard",
+        "removeCommentsWildcard", "removeAllTagsWildcardIgnoresMatchNameOnly",
+        "skipsCommentsAndUnselected"}
     }
 
     FamilyTag: {
@@ -255,17 +297,33 @@ return UnitTestSuite "trckpxl.TagTool", (macros, dependencies, internal) ->
         ut\assertNil actions
         ut\assertNotNil err
 
+      acceptsWildcardActions: (ut) ->
+        actions, err = internal.parseConfig "remove|*|Remove all tags\nremove|#|Remove comments\n"
+        ut\assertNil err
+        ut\assertEquals #actions, 2
+        ut\assertEquals actions[1].mode, "remove"
+        ut\assertEquals actions[1].tag, "*"
+        ut\assertEquals actions[2].tag, "#"
+
+      rejectsWildcardsOutsideRemove: (ut) ->
+        actions, err = internal.parseConfig "add|*|Bad\n"
+        ut\assertNil actions
+        ut\assertNotNil err
+
       defaultConfigIsValid: (ut) ->
         actions, err = internal.parseConfig internal.defaultConfigText
         ut\assertNil err
-        ut\assertEquals #actions, 3
+        ut\assertEquals #actions, 5
         ut\assertEquals actions[1].name, "Add italics"
         ut\assertEquals actions[2].name, "Remove \\an7"
         ut\assertEquals actions[3].name, "Toggle italics"
+        ut\assertEquals actions[4].name, "Remove all tags"
+        ut\assertEquals actions[5].name, "Remove comments"
 
       _order: {"acceptsCommentsBlanksAndActions", "derivesDefaultName",
         "handlesCRLF", "rejectsMalformedTag", "rejectsUnknownMode",
         "rejectsDuplicateNames", "rejectsReservedNames", "rejectsEmptyConfig",
+        "acceptsWildcardActions", "rejectsWildcardsOutsideRemove",
         "defaultConfigIsValid"}
     }
   }

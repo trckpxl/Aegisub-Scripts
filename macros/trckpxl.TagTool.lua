@@ -13,7 +13,7 @@
 script_name = "TagTool"
 script_description = "Add, remove and toggle ASS override tags on selected dialogue lines"
 script_author = "trckpxl"
-script_version = "1.0.0" -- @{trckpxl.TagTool:version}
+script_version = "1.1.0" -- @{trckpxl.TagTool:version}
 script_namespace = "trckpxl.TagTool"
 
 local haveDepCtrl, DependencyControl, depRec = pcall(require, "l0.DependencyControl")
@@ -23,7 +23,7 @@ if haveDepCtrl then
 	depRec = DependencyControl({
 		feed = "https://raw.githubusercontent.com/trckpxl/Aegisub-Scripts/main/DependencyControl.json",
 		{
-			{ "trckpxl.tags", version = "1.0.0" },
+			{ "trckpxl.tags", version = "1.1.0" },
 		},
 	})
 	tags = depRec:requireModules()
@@ -38,6 +38,8 @@ local DEFAULT_CONFIG_LINES = {
 	"add|{\\i1}|Add italics",
 	"remove|{\\an7}|Remove \\an7",
 	"toggle|{\\i1}|Toggle italics",
+	"remove|*|Remove all tags",
+	"remove|#|Remove comments",
 }
 local DEFAULT_CONFIG_TEXT = table.concat(DEFAULT_CONFIG_LINES, "\n") .. "\n"
 local RESERVED_NAMES = {
@@ -195,8 +197,18 @@ end
 
 local ACTION_VERBS = { add = "Add", remove = "Remove", toggle = "Toggle" }
 local ACTION_PREPOSITIONS = { add = "to", remove = "from", toggle = "on" }
+local WILDCARD_DESCRIPTIONS = {
+	["*"] = "Remove all override tags from selected dialogue lines.",
+	["#"] = "Remove all comment blocks from selected dialogue lines.",
+}
 
 local function describeAction(action)
+	if action.mode == "remove" then
+		local description = WILDCARD_DESCRIPTIONS[trim(action.tag)]
+		if description then
+			return description
+		end
+	end
 	local verb = ACTION_VERBS[action.mode] or action.mode
 	local prep = ACTION_PREPOSITIONS[action.mode] or "on"
 	return string.format("%s %s %s selected dialogue lines.", verb, action.tag, prep)
@@ -266,7 +278,7 @@ local function configureActions(subs, sel)
 			{ x = 0, y = 18, width = 8, class = "dropdown", name = "helperMode", items = { "add", "remove", "toggle" }, value = helper.mode },
 			{ x = 8, y = 18, width = 16, class = "edit", name = "helperTag", value = helper.tag },
 			{ x = 24, y = 18, width = 24, class = "edit", name = "helperName", value = helper.name },
-			{ x = 0, y = 20, width = 60, height = 4, class = "label", label = "Lines starting with # are comments. Display names must be unique.\nDisplay names become menu items and hotkey commands.\nChanges take effect after Automation -> Reload Automation scripts." },
+			{ x = 0, y = 20, width = 60, height = 4, class = "label", label = "In remove mode, tag * clears all tags and tag # clears comments. Config lines starting with # are ignored.\nDisplay names must be unique and become menu items and hotkey commands.\nChanges take effect after Automation -> Reload Automation scripts." },
 		}
 		local button, res = aegisub.dialog.display(dialog, { "Append action", "Save", "Cancel" }, { ok = "Save", cancel = "Cancel", close = "Cancel" })
 		if not button or button == false or button == "Cancel" then
@@ -338,7 +350,7 @@ local function applyTagDialog(subs, sel)
 			{ x = 0, y = 2, width = 10, class = "dropdown", name = "mode", items = { "add", "remove", "toggle" }, value = values.mode },
 			{ x = 10, y = 2, width = 30, class = "checkbox", name = "matchNameOnly", label = "Match tag name only (any value)", value = values.matchNameOnly },
 			{ x = 0, y = 3, width = 30, class = "checkbox", name = "replaceSameName", label = "Replace same-name tag when adding", value = values.replaceSameName },
-			{ x = 0, y = 5, width = 40, height = 3, class = "label", label = "Applies to the selected dialogue lines. Match tag name only affects remove and toggle." },
+			{ x = 0, y = 5, width = 40, height = 3, class = "label", label = "Applies to the selected dialogue lines. Match tag name only affects remove and toggle.\nIn remove mode, use * to clear all tags or # to clear all comments." },
 		}
 		local button, res = aegisub.dialog.display(dialog, { "Apply", "Cancel" }, { ok = "Apply", cancel = "Cancel", close = "Cancel" })
 		if not button or button == false or button == "Cancel" then

@@ -12,14 +12,15 @@ module, which DependencyControl installs automatically.
 
 Install **TagTool** from the DependencyControl feed; its dependency **Tags**
 is pulled in automatically. No configuration is required to get started: when
-the configuration file does not exist, TagTool registers three built-in
-actions:
+the configuration file does not exist, TagTool registers five built-in actions:
 
 | Menu item | Mode | Tag | Effect |
 | --------- | ---- | --- | ------ |
 | **Add italics** | `add` | `{\i1}` | Adds `{\i1}` to each selected dialogue line. |
 | **Remove \an7** | `remove` | `{\an7}` | Removes the exact tag `{\an7}` from each selected line. |
 | **Toggle italics** | `toggle` | `{\i1}` | Removes `{\i1}` when the exact tag is present, otherwise adds it. |
+| **Remove all tags** | `remove` | `*` | Removes every `{\...}` override block while keeping comment blocks. |
+| **Remove comments** | `remove` | `#` | Removes every comment block (including empty `{}`) while keeping override tags. |
 
 They appear under **Automation → TagTool**, together with the always-present
 **Configure actions** and **Apply tag** macros.
@@ -41,6 +42,8 @@ With the default configuration the commands are:
 | Add italics | `automation/lua/trckpxl.TagTool/TagTool/Add italics` |
 | Remove \an7 | `automation/lua/trckpxl.TagTool/TagTool/Remove \an7` |
 | Toggle italics | `automation/lua/trckpxl.TagTool/TagTool/Toggle italics` |
+| Remove all tags | `automation/lua/trckpxl.TagTool/TagTool/Remove all tags` |
+| Remove comments | `automation/lua/trckpxl.TagTool/TagTool/Remove comments` |
 | Configure actions | `automation/lua/trckpxl.TagTool/TagTool/Configure actions` |
 | Apply tag | `automation/lua/trckpxl.TagTool/TagTool/Apply tag` |
 
@@ -69,6 +72,11 @@ mode|tag|display name
 - `tag` is a braced override block such as `{\i1}`, `{\an7}` or
   `{\pos(120,300)}`. For `remove`, a tag without a value (for example `{\an}` or
   `{\pos}`) matches that tag with **any** value.
+- In `remove` mode the `tag` field may instead be one of two wildcards: `*`
+  removes every override tag block `{\...}` and keeps comment blocks; `#`
+  removes every comment block — any braced block that does not start with `\`,
+  including empty `{}` — and keeps override tags. Wildcards are only valid with
+  `remove`; `add` and `toggle` reject them.
 - `display name` is shown in the menu and used in the hotkey command. It must
   be unique and cannot be `Configure actions` or `Apply tag`. If the name is
   left empty, TagTool derives one from the mode and tag (`add {\i1}`).
@@ -88,6 +96,10 @@ remove|{\an}|Remove alignment
 
 # Add a position tag
 add|{\pos(120,300)}|Position top-left
+
+# Kill every tag, or only the comments
+remove|*|Remove all tags
+remove|#|Remove comments
 ```
 
 A tag field may contain several tags in one block, such as `{\i1\b1}`.
@@ -129,7 +141,9 @@ stay in place until you reload automation scripts.
 **Automation → TagTool → Apply tag** applies one tag once, without adding it to
 the configuration file. It asks for:
 
-- **Tag** — a braced tag block such as `{\i1}` or `{\an7}`.
+- **Tag** — a braced tag block such as `{\i1}` or `{\an7}`. In `remove` mode you
+  may also enter `*` to clear all override tags or `#` to clear all comment
+  blocks.
 - **Mode** — `add`, `remove` or `toggle`.
 - **Match tag name only (any value)** — when checked, TagTool strips the value
   from the tag name for this operation: `remove` with `{\an7}` removes any
@@ -162,6 +176,14 @@ unselected lines are left untouched.
   Parameters in parentheses (`\pos(120,300)`, `\t(...)`) are treated as the
   tag's value. An override block left empty by the removal is removed from the
   line; a block that was already empty is left alone.
+- **remove with `*`** strips every `{\...}` override block from the line, so all
+  tags are gone while comment blocks and pre-existing empty `{}` stay. Use it to
+  "kill all tags" without touching comments.
+- **remove with `#`** strips every comment block — any `{...}` that does not
+  start with `\`, including empty `{}` — while override tags stay. Use it to
+  remove only comments; `*` followed by `#` leaves plain text.
+- Using `*` or `#` with `add` or `toggle` is rejected with an error. Line breaks
+  such as `\N` are never changed.
 - **toggle** removes the exact tag when it is already present anywhere in the
   line; otherwise it adds it, replacing another value of the same tag name
   (`{\i0}` toggled with `{\i1}` becomes `{\i1}`).
@@ -176,9 +198,9 @@ The module is available to other scripts through DependencyControl as
 | Function | Purpose |
 | -------- | ------- |
 | `tags.add(text, block, opts)` | Add tags from a braced block. `opts.replaceSameName = false` appends without replacing same-name tags. |
-| `tags.remove(text, target, opts)` | Remove an exact tag or, for a value-less tag, a whole tag family. |
+| `tags.remove(text, target, opts)` | Remove an exact tag, a value-less tag family, or with `*`/`#` every override tag block or every comment block. |
 | `tags.toggle(text, block, opts)` | Toggle a tag block. |
-| `tags.has(text, target)` | Return `true` when a matching tag is present. |
+| `tags.has(text, target)` | Return `true` when a matching tag is present; `*` and `#` check for any tag block or any comment block. |
 | `tags.parseAction(line)` | Parse a `mode|tag|name` configuration line; returns `nil` plus a reason for comments, blanks and invalid lines. |
 | `tags.formatAction(action)` | Format an action table back into a configuration line. |
 
