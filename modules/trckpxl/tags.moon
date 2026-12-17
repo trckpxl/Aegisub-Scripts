@@ -4,7 +4,7 @@ DependencyControl = require "l0.DependencyControl"
 
 depRec = DependencyControl {
   name: "Tags"
-  version: "1.0.0" -- @{trckpxl.tags:version}
+  version: "1.1.0" -- @{trckpxl.tags:version}
   description: "Add, remove and toggle ASS override tags inside override blocks."
   author: "trckpxl"
   moduleName: "trckpxl.tags"
@@ -132,6 +132,18 @@ matchesSpec = (t, specs) ->
       return true
   return false
 
+-- Classifies a remove target that is one of the wildcards: "*" matches every
+-- override block (all tags), "#" matches every comment block (every braced
+-- block that does not start with a tag, including "{}").
+wildcardOf = (target) ->
+  return nil unless type(target) == "string"
+  trimmed = target\match "^%s*(.-)%s*$"
+  if trimmed == "*"
+    return "tags"
+  elseif trimmed == "#"
+    return "comments"
+  return nil
+
 ---Adds one or more tags from a braced block (e.g. "{\i1}") to a line's text.
 ---The tags are inserted at the end of the first override block, which is created
 ---at the start of the line when there is none. By default an existing tag with
@@ -142,6 +154,8 @@ matchesSpec = (t, specs) ->
 ---@return string? newText The changed text, or nil plus an error message.
 ---@return boolean|string changed True when the text changed, or the error message.
 tags.add = (text, block, opts = {}) ->
+  if wildcardOf block
+    return nil, "the * and # wildcards can only be used to remove tags"
   payload, err = parseBlock block
   unless payload
     return nil, err
@@ -193,12 +207,22 @@ tags.add = (text, block, opts = {}) ->
 ---leaves \an5 alone); a target without a value removes the tag with any value
 ---("{\an}" removes \an7, \an5, ...). Blocks left empty by the removal are
 ---removed from the line; blocks that were already empty are left alone.
+---The wildcard "*" removes every override block (all tags) and "#" removes
+---every comment block (every braced block without a leading tag, including
+---"{}"); "*" and "#" are only valid in remove mode.
 ---@param text string Line text to change.
 ---@param target string Braced tag block to remove, e.g. "{\an7}" or "{\an}".
 ---@param opts? table Reserved for future options.
 ---@return string? newText The changed text, or nil plus an error message.
 ---@return boolean|string changed True when the text changed, or the error message.
 tags.remove = (text, target, opts = {}) ->
+  wildcard = wildcardOf target
+  if wildcard == "tags"
+    newText, count = text\gsub "{(\\[^}]*)}", ""
+    return newText, count > 0
+  elseif wildcard == "comments"
+    newText, count = text\gsub "{([^\\}][^}]*)}|{}", ""
+    return newText, count > 0
   specs, err = parseBlock target
   unless specs
     return nil, err
@@ -230,8 +254,14 @@ tags.remove = (text, target, opts = {}) ->
   return newText, anyChanged
 
 ---Returns true when the line contains a matching tag in any override block.
----Same exact/family matching rule as remove.
+---Same exact/family matching rule as remove; "*" checks for any override block
+---and "#" checks for any comment block.
 tags.has = (text, target) ->
+  wildcard = wildcardOf target
+  if wildcard == "tags"
+    return text\find("{(\\[^}]*)}") != nil
+  elseif wildcard == "comments"
+    return text\find("{([^\\}][^}]*)}|{}") != nil
   specs = parseBlock target
   unless specs
     return false
@@ -251,6 +281,8 @@ tags.has = (text, target) ->
 ---@return string? newText The changed text, or nil plus an error message.
 ---@return boolean|string changed True when the text changed, or the error message.
 tags.toggle = (text, block, opts = {}) ->
+  if wildcardOf block
+    return nil, "the * and # wildcards can only be used to remove tags"
   payload, err = parseBlock block
   unless payload
     return nil, err
@@ -304,9 +336,13 @@ tags.parseAction = (line) ->
     name = p3\match "^%s*(.-)%s*$"
   if not MODES[mode]
     return nil, "unknown mode '#{mode}' (use add, remove or toggle)"
-  specs, err = parseBlock tag
-  unless specs
-    return nil, err
+  if wildcardOf tag
+    if mode != "remove"
+      return nil, "the * and # wildcards can only be used with remove"
+  else
+    specs, err = parseBlock tag
+    unless specs
+      return nil, err
   if name == ""
     name = "#{mode} #{tag}"
   return {mode: mode, tag: tag, name: name}

@@ -135,7 +135,7 @@
       "url": "@{baseUrl}#@{namespace}",
       "channels": {
         "main": {
-          "version": "1.0.0",
+          "version": "1.1.0",
           "released": "2026-12-16",
           "default": true,
           "files": [
@@ -154,6 +154,9 @@
         }
       },
       "changelog": {
+        "1.1.0": [
+          "Add the * wildcard to remove all override tags and the # wildcard to remove all comment blocks in remove mode."
+        ],
         "1.0.0": [
           "Initial release: add, remove, toggle and inspect ASS override tags."
         ]

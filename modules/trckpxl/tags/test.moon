@@ -219,6 +219,96 @@ return UnitTestSuite "trckpxl.tags", (tags) ->
         "hasFalseWhenAbsent", "scansEveryBlock", "rejectsMalformedTarget"}
     }
 
+    Wildcards: {
+      _description: "tags.remove / has: * clears tags, # clears comments."
+
+      starRemovesAllTags: (ut) ->
+        out, changed = tags.remove "{\\i1\\b1}hello{\\an7}world", "*"
+        ut\assertEquals out, "helloworld"
+        ut\assertTrue changed
+
+      starKeepsCommentBlocks: (ut) ->
+        out = tags.remove "{\\i1}hello{note}world", "*"
+        ut\assertEquals out, "hello{note}world"
+
+      starKeepsPreexistingEmptyBlocks: (ut) ->
+        out = tags.remove "{}hello{\\an7}world", "*"
+        ut\assertEquals out, "{}helloworld"
+
+      starKeepsLineBreaks: (ut) ->
+        out = tags.remove "{\\i1}a\\Nb", "*"
+        ut\assertEquals out, "a\\Nb"
+
+      starReportsNoChangeWithoutTags: (ut) ->
+        out, changed = tags.remove "hello{note}", "*"
+        ut\assertEquals out, "hello{note}"
+        ut\assertFalse changed
+
+      hashRemovesComments: (ut) ->
+        out, changed = tags.remove "{\\i1}hello{note}world", "#"
+        ut\assertEquals out, "{\\i1}helloworld"
+        ut\assertTrue changed
+
+      hashKeepsTags: (ut) ->
+        out = tags.remove "{\\i1\\b1}hello", "#"
+        ut\assertEquals out, "{\\i1\\b1}hello"
+
+      hashRemovesEmptyBlocks: (ut) ->
+        out, changed = tags.remove "{}hello{}world", "#"
+        ut\assertEquals out, "helloworld"
+        ut\assertTrue changed
+
+      hashRemovesEveryCommentBlock: (ut) ->
+        out = tags.remove "{first}a{second}b", "#"
+        ut\assertEquals out, "ab"
+
+      hashReportsNoChangeWithoutComments: (ut) ->
+        out, changed = tags.remove "{\\i1}hello", "#"
+        ut\assertEquals out, "{\\i1}hello"
+        ut\assertFalse changed
+
+      starThenHashLeavesPlainText: (ut) ->
+        out = tags.remove "{note}{\\i1}hello{}", "*"
+        out = tags.remove out, "#"
+        ut\assertEquals out, "hello"
+
+      hasStarDetectsTags: (ut) ->
+        ut\assertTrue tags.has "{\\i1}hello", "*"
+
+      hasStarIgnoresComments: (ut) ->
+        ut\assertFalse tags.has "hello{note}", "*"
+
+      hasHashDetectsComments: (ut) ->
+        ut\assertTrue tags.has "hello{note}", "#"
+
+      hasHashDetectsEmptyBlocks: (ut) ->
+        ut\assertTrue tags.has "{}hello", "#"
+
+      hasHashIgnoresTags: (ut) ->
+        ut\assertFalse tags.has "{\\i1}hello", "#"
+
+      addRejectsWildcards: (ut) ->
+        for target in *{"*", "#"}
+          out, err = tags.add "hello", target
+          ut\assertNil out
+          ut\assertNotNil err
+
+      toggleRejectsWildcards: (ut) ->
+        for target in *{"*", "#"}
+          out, err = tags.toggle "hello", target
+          ut\assertNil out
+          ut\assertNotNil err
+
+      _order: {"starRemovesAllTags", "starKeepsCommentBlocks",
+        "starKeepsPreexistingEmptyBlocks", "starKeepsLineBreaks",
+        "starReportsNoChangeWithoutTags", "hashRemovesComments", "hashKeepsTags",
+        "hashRemovesEmptyBlocks", "hashRemovesEveryCommentBlock",
+        "hashReportsNoChangeWithoutComments", "starThenHashLeavesPlainText",
+        "hasStarDetectsTags", "hasStarIgnoresComments", "hasHashDetectsComments",
+        "hasHashDetectsEmptyBlocks", "hasHashIgnoresTags", "addRejectsWildcards",
+        "toggleRejectsWildcards"}
+    }
+
     ParseAction: {
       _description: "tags.parseAction / formatAction: config line handling."
 
@@ -272,6 +362,24 @@ return UnitTestSuite "trckpxl.tags", (tags) ->
         ut\assertNil out
         ut\assertNotNil err
 
+      acceptsRemoveWildcards: (ut) ->
+        star = tags.parseAction "remove|*|Remove all tags"
+        ut\assertEquals star.mode, "remove"
+        ut\assertEquals star.tag, "*"
+        ut\assertEquals star.name, "Remove all tags"
+        hash = tags.parseAction "remove|#|Remove comments"
+        ut\assertEquals hash.tag, "#"
+
+      rejectsWildcardsOutsideRemove: (ut) ->
+        for line in *{"add|*|Bad", "toggle|#|Bad", "add|#|Bad"}
+          out, err = tags.parseAction line
+          ut\assertNil out
+          ut\assertNotNil err
+
+      roundTripsWildcardAction: (ut) ->
+        line = tags.formatAction {mode: "remove", tag: "*", name: "Remove all tags"}
+        ut\assertEquals line, "remove|*|Remove all tags"
+
       roundTripsThroughFormat: (ut) ->
         line = tags.formatAction {mode: "toggle", tag: "{\\i1}", name: "Toggle italics"}
         ut\assertEquals line, "toggle|{\\i1}|Toggle italics"
@@ -279,7 +387,8 @@ return UnitTestSuite "trckpxl.tags", (tags) ->
       _order: {"parsesFullLine", "derivesNameWhenMissing", "trimsWhitespace",
         "acceptsFamilyTag", "skipsBlankLines", "skipsComments", "rejectsUnknownMode",
         "rejectsMalformedTag", "rejectsMissingFields", "rejectsExtraFields",
-        "roundTripsThroughFormat"}
+        "acceptsRemoveWildcards", "rejectsWildcardsOutsideRemove",
+        "roundTripsWildcardAction", "roundTripsThroughFormat"}
     }
 
     Version: {
