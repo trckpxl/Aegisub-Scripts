@@ -221,8 +221,13 @@ tags.remove = (text, target, opts = {}) ->
     newText, count = text\gsub "{(\\[^}]*)}", ""
     return newText, count > 0
   elseif wildcard == "comments"
-    newText, count = text\gsub "{([^\\}][^}]*)}|{}", ""
-    return newText, count > 0
+    removedAny = false
+    newText = text\gsub "({[^}]*})", (block) ->
+      if block\sub(2, 2) == "\\"
+        return block
+      removedAny = true
+      return ""
+    return newText, removedAny
   specs, err = parseBlock target
   unless specs
     return nil, err
@@ -261,7 +266,9 @@ tags.has = (text, target) ->
   if wildcard == "tags"
     return text\find("{(\\[^}]*)}") != nil
   elseif wildcard == "comments"
-    return text\find("{([^\\}][^}]*)}|{}") != nil
+    for block in text\gmatch "{[^}]*}"
+      return true if block\sub(2, 2) != "\\"
+    return false
   specs = parseBlock target
   unless specs
     return false
