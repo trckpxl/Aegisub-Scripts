@@ -1,0 +1,1216 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Aegisub automation scripts and modules by trckpxl, managed with DependencyControl.">
+      
+      
+      
+        <link rel="canonical" href="https://trckpxl.github.io/Aegisub-Scripts/tag-tool/">
+      
+      
+        <link rel="prev" href="../getting-started/">
+      
+      
+        <link rel="next" href="../development/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Tag Tool - trckpxl's Aegisub Scripts</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#tag-tool" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="trckpxl&#39;s Aegisub Scripts" class="md-header__button md-logo" aria-label="trckpxl's Aegisub Scripts" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            trckpxl's Aegisub Scripts
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Tag Tool
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/trckpxl/Aegisub-Scripts" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    trckpxl/Aegisub-Scripts
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../getting-started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tag Tool
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../development/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Development
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../testing/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Testing
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../ci/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Continuous integration
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../feed/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  The updater feed
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="trckpxl&#39;s Aegisub Scripts" class="md-nav__button md-logo" aria-label="trckpxl's Aegisub Scripts" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    trckpxl's Aegisub Scripts
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/trckpxl/Aegisub-Scripts" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    trckpxl/Aegisub-Scripts
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tag Tool
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tag Tool
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#installation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Installation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hotkeys" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hotkeys
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#configuration-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuration file
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Configuration file">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#loading-and-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Loading and validation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configure-actions-dialog" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configure actions dialog
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#apply-tag-dialog" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Apply tag dialog
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-actions-do" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the actions do
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-trckpxltags-module" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The trckpxl.tags module
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../development/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ci/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Continuous integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../feed/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The updater feed
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#installation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Installation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hotkeys" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hotkeys
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#configuration-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuration file
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Configuration file">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#loading-and-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Loading and validation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configure-actions-dialog" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configure actions dialog
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#apply-tag-dialog" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Apply tag dialog
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-actions-do" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the actions do
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-trckpxltags-module" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The trckpxl.tags module
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="tag-tool">Tag Tool</h1>
+<p><strong>TagTool</strong> (<code>trckpxl.TagTool</code>) adds, removes and toggles ASS override tags on
+the selected dialogue lines. Each configured action is registered as its own
+Aegisub macro, so you can give one action its own shortcut — for example one
+hotkey adds <code>{\i1}</code> to the selected lines and another removes <code>{\an7}</code>.</p>
+<p>The macro is a thin front end for the <a href="#the-trckpxltags-module"><code>trckpxl.tags</code></a>
+module, which DependencyControl installs automatically.</p>
+<h2 id="installation">Installation</h2>
+<p>Install <strong>TagTool</strong> from the DependencyControl feed; its dependency <strong>Tags</strong>
+is pulled in automatically. No configuration is required to get started: when
+the configuration file does not exist, TagTool registers five built-in actions:</p>
+<table>
+<thead>
+<tr>
+<th>Menu item</th>
+<th>Mode</th>
+<th>Tag</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Add italics</strong></td>
+<td><code>add</code></td>
+<td><code>{\i1}</code></td>
+<td>Adds <code>{\i1}</code> to each selected dialogue line.</td>
+</tr>
+<tr>
+<td><strong>Remove \an7</strong></td>
+<td><code>remove</code></td>
+<td><code>{\an7}</code></td>
+<td>Removes the exact tag <code>{\an7}</code> from each selected line.</td>
+</tr>
+<tr>
+<td><strong>Toggle italics</strong></td>
+<td><code>toggle</code></td>
+<td><code>{\i1}</code></td>
+<td>Removes <code>{\i1}</code> when the exact tag is present, otherwise adds it.</td>
+</tr>
+<tr>
+<td><strong>Remove all tags</strong></td>
+<td><code>remove</code></td>
+<td><code>*</code></td>
+<td>Removes every <code>{\...}</code> override block while keeping comment blocks.</td>
+</tr>
+<tr>
+<td><strong>Remove comments</strong></td>
+<td><code>remove</code></td>
+<td><code>#</code></td>
+<td>Removes every comment block (including empty <code>{}</code>) while keeping override tags.</td>
+</tr>
+</tbody>
+</table>
+<p>They appear under <strong>Automation → TagTool</strong>, together with the always-present
+<strong>Configure actions</strong> and <strong>Apply tag</strong> macros.</p>
+<h2 id="hotkeys">Hotkeys</h2>
+<p>Every configured action is a separate registered macro, so each one can be
+bound to a different shortcut. In Aegisub's hotkey configuration, bind a key to
+the command named</p>
+<div class="highlight"><pre><span></span><code>automation/lua/trckpxl.TagTool/TagTool/&lt;display name&gt;
+</code></pre></div>
+<p>With the default configuration the commands are:</p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Hotkey command</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Add italics</td>
+<td><code>automation/lua/trckpxl.TagTool/TagTool/Add italics</code></td>
+</tr>
+<tr>
+<td>Remove \an7</td>
+<td><code>automation/lua/trckpxl.TagTool/TagTool/Remove \an7</code></td>
+</tr>
+<tr>
+<td>Toggle italics</td>
+<td><code>automation/lua/trckpxl.TagTool/TagTool/Toggle italics</code></td>
+</tr>
+<tr>
+<td>Remove all tags</td>
+<td><code>automation/lua/trckpxl.TagTool/TagTool/Remove all tags</code></td>
+</tr>
+<tr>
+<td>Remove comments</td>
+<td><code>automation/lua/trckpxl.TagTool/TagTool/Remove comments</code></td>
+</tr>
+<tr>
+<td>Configure actions</td>
+<td><code>automation/lua/trckpxl.TagTool/TagTool/Configure actions</code></td>
+</tr>
+<tr>
+<td>Apply tag</td>
+<td><code>automation/lua/trckpxl.TagTool/TagTool/Apply tag</code></td>
+</tr>
+</tbody>
+</table>
+<p>The command name contains the action's <strong>display name</strong>. If you rename an
+action in the configuration file, bind its hotkey to the new command name —
+and reload automation scripts so Aegisub picks up the renamed macro.</p>
+<h2 id="configuration-file">Configuration file</h2>
+<p>Actions are stored in a plain-text file next to Aegisub's user configuration:</p>
+<table>
+<thead>
+<tr>
+<th>Platform</th>
+<th>Path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows</td>
+<td><code>%APPDATA%\Aegisub\trckpxl.TagTool.conf</code></td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><code>~/.aegisub/trckpxl.TagTool.conf</code></td>
+</tr>
+<tr>
+<td>macOS</td>
+<td><code>~/Library/Application Support/Aegisub/trckpxl.TagTool.conf</code></td>
+</tr>
+</tbody>
+</table>
+<p>In Aegisub path notation this is <code>?user/trckpxl.TagTool.conf</code>. Each non-empty
+line is one action:</p>
+<div class="highlight"><pre><span></span><code>mode|tag|display name
+</code></pre></div>
+<ul>
+<li><code>mode</code> is <code>add</code>, <code>remove</code> or <code>toggle</code>.</li>
+<li><code>tag</code> is a braced override block such as <code>{\i1}</code>, <code>{\an7}</code> or
+  <code>{\pos(120,300)}</code>. For <code>remove</code>, a tag without a value (for example <code>{\an}</code> or
+  <code>{\pos}</code>) matches that tag with <strong>any</strong> value.</li>
+<li>In <code>remove</code> mode the <code>tag</code> field may instead be one of two wildcards: <code>*</code>
+  removes every override tag block <code>{\...}</code> and keeps comment blocks; <code>#</code>
+  removes every comment block — any braced block that does not start with <code>\</code>,
+  including empty <code>{}</code> — and keeps override tags. Wildcards are only valid with
+  <code>remove</code>; <code>add</code> and <code>toggle</code> reject them.</li>
+<li><code>display name</code> is shown in the menu and used in the hotkey command. It must
+  be unique and cannot be <code>Configure actions</code> or <code>Apply tag</code>. If the name is
+  left empty, TagTool derives one from the mode and tag (<code>add {\i1}</code>).</li>
+<li>Lines whose first non-space character is <code>#</code> are comments; blank lines are
+  ignored. The <code>|</code> character cannot appear inside a field.</li>
+</ul>
+<p>Example configuration:</p>
+<div class="highlight"><pre><span></span><code># My TagTool actions
+add|{\i1}|Add italics
+remove|{\an7}|Remove \an7
+toggle|{\i1}|Toggle italics
+
+# Remove any alignment tag, whatever its value
+remove|{\an}|Remove alignment
+
+# Add a position tag
+add|{\pos(120,300)}|Position top-left
+
+# Kill every tag, or only the comments
+remove|*|Remove all tags
+remove|#|Remove comments
+</code></pre></div>
+<p>A tag field may contain several tags in one block, such as <code>{\i1\b1}</code>.</p>
+<h3 id="loading-and-validation">Loading and validation</h3>
+<ul>
+<li>If the file does not exist, the built-in defaults are used silently.</li>
+<li>If the file exists but is invalid — a malformed line, an unknown mode, a bad
+  tag block, a duplicate display name, a reserved display name, or no actions
+  at all — TagTool falls back to the built-in defaults and writes the reason
+  to the Aegisub log.</li>
+<li>The configuration is read when the script loads. After editing the file, use
+  <strong>Automation → Reload Automation scripts</strong> so the new action list is
+  registered (and new hotkey commands become available).</li>
+</ul>
+<h3 id="configure-actions-dialog">Configure actions dialog</h3>
+<p><strong>Automation → TagTool → Configure actions</strong> edits the same file from inside
+Aegisub:</p>
+<ul>
+<li>The large text box is the source of truth. It shows the current configuration
+  (or the defaults when the existing file was invalid) and you may edit it
+  directly.</li>
+<li>The helper row builds one line for you: choose the mode, enter the tag and
+  display name, then click <strong>Append action</strong>. The helper validates the fields
+  with the same rules as the file parser and appends the formatted line to the
+  text box.</li>
+<li><strong>Save</strong> validates the whole text box, writes
+  <code>?user/trckpxl.TagTool.conf</code>, and reminds you to reload automation scripts.
+  If validation or writing fails, the error is shown and the dialog reopens
+  with your text intact.</li>
+<li><strong>Cancel</strong> leaves the file unchanged.</li>
+</ul>
+<p>Saving changes the configuration on disk; the currently loaded action macros
+stay in place until you reload automation scripts.</p>
+<h2 id="apply-tag-dialog">Apply tag dialog</h2>
+<p><strong>Automation → TagTool → Apply tag</strong> applies one tag once, without adding it to
+the configuration file. It asks for:</p>
+<ul>
+<li><strong>Tag</strong> — a braced tag block such as <code>{\i1}</code> or <code>{\an7}</code>. In <code>remove</code> mode you
+  may also enter <code>*</code> to clear all override tags or <code>#</code> to clear all comment
+  blocks.</li>
+<li><strong>Mode</strong> — <code>add</code>, <code>remove</code> or <code>toggle</code>.</li>
+<li><strong>Match tag name only (any value)</strong> — when checked, TagTool strips the value
+  from the tag name for this operation: <code>remove</code> with <code>{\an7}</code> removes any
+  <code>\an</code> value, <code>{\pos(120,300)}</code> removes any <code>\pos</code>, and <code>toggle</code> removes any
+  value of the tag name if present, otherwise adds the tag. This option affects
+  <code>remove</code> and <code>toggle</code>, not <code>add</code>.</li>
+<li><strong>Replace same-name tag when adding</strong> — when checked (the default), adding
+  <code>{\i1}</code> replaces an existing <code>{\i0}</code>; when unchecked, the new tag is appended
+  without removing the existing same-name tag (an identical tag is still not
+  duplicated).</li>
+</ul>
+<p>The dialog remembers your last settings in memory for the rest of the Aegisub
+session. Invalid tag input is reported and the dialog reopens so you can fix
+it.</p>
+<h2 id="what-the-actions-do">What the actions do</h2>
+<p>All actions operate only on the selected <strong>dialogue</strong> lines; comment lines and
+unselected lines are left untouched.</p>
+<ul>
+<li><strong>add</strong> inserts the tag block at the end of the line's first override block.
+  If the line has no override block, a new block is created at the start of the
+  line. By default an existing tag with the same name is replaced (<code>{\i0}</code> plus
+  <code>{\i1}</code> becomes <code>{\i1}</code>); an identical tag is not duplicated. Configured
+  action macros always replace same-name tags.</li>
+<li><strong>remove</strong> checks every override block in the line. A target with a value
+  matches only that exact value: <code>{\an7}</code> removes <code>{\an7}</code> but leaves <code>{\an5}</code>.
+  A target without a value matches the tag name with any value: <code>{\an}</code> removes
+  <code>\an1</code>, <code>\an7</code>, ... and <code>{\pos}</code> removes <code>\pos(...)</code> including its arguments.
+  Parameters in parentheses (<code>\pos(120,300)</code>, <code>\t(...)</code>) are treated as the
+  tag's value. An override block left empty by the removal is removed from the
+  line; a block that was already empty is left alone.</li>
+<li><strong>remove with <code>*</code></strong> strips every <code>{\...}</code> override block from the line, so all
+  tags are gone while comment blocks and pre-existing empty <code>{}</code> stay. Use it to
+  "kill all tags" without touching comments.</li>
+<li><strong>remove with <code>#</code></strong> strips every comment block — any <code>{...}</code> that does not
+  start with <code>\</code>, including empty <code>{}</code> — while override tags stay. Use it to
+  remove only comments; <code>*</code> followed by <code>#</code> leaves plain text.</li>
+<li>Using <code>*</code> or <code>#</code> with <code>add</code> or <code>toggle</code> is rejected with an error. Line breaks
+  such as <code>\N</code> are never changed.</li>
+<li><strong>toggle</strong> removes the exact tag when it is already present anywhere in the
+  line; otherwise it adds it, replacing another value of the same tag name
+  (<code>{\i0}</code> toggled with <code>{\i1}</code> becomes <code>{\i1}</code>).</li>
+<li>An undo point is created only when at least one selected line actually
+  changes.</li>
+</ul>
+<h2 id="the-trckpxltags-module">The <code>trckpxl.tags</code> module</h2>
+<p>The module is available to other scripts through DependencyControl as
+<code>trckpxl.tags</code>. Its functions return the new text and a <code>changed</code> boolean:</p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tags.add(text, block, opts)</code></td>
+<td>Add tags from a braced block. <code>opts.replaceSameName = false</code> appends without replacing same-name tags.</td>
+</tr>
+<tr>
+<td><code>tags.remove(text, target, opts)</code></td>
+<td>Remove an exact tag, a value-less tag family, or with <code>*</code>/<code>#</code> every override tag block or every comment block.</td>
+</tr>
+<tr>
+<td><code>tags.toggle(text, block, opts)</code></td>
+<td>Toggle a tag block.</td>
+</tr>
+<tr>
+<td><code>tags.has(text, target)</code></td>
+<td>Return <code>true</code> when a matching tag is present; <code>*</code> and <code>#</code> check for any tag block or any comment block.</td>
+</tr>
+<tr>
+<td><code>tags.parseAction(line)</code></td>
+<td>Parse a <code>mode|tag|name</code> configuration line; returns <code>nil</code> plus a reason for comments, blanks and invalid lines.</td>
+</tr>
+<tr>
+<td><code>tags.formatAction(action)</code></td>
+<td>Format an action table back into a configuration line.</td>
+</tr>
+</tbody>
+</table>
+<p>On invalid input <code>add</code>, <code>remove</code> and <code>toggle</code> return <code>nil</code> plus an error
+message instead of the new text.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "search.highlight", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
